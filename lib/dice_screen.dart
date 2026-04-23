@@ -7,7 +7,7 @@ import 'data/dice.dart';
 
 
 class dicescreen extends StatefulWidget {
-  const dicescreen({super.key, required String title});
+  const dicescreen({super.key, required String title,});
 
   @override
   State<dicescreen> createState() => _dicescreenState();
@@ -38,11 +38,15 @@ class _dicescreenState extends State<dicescreen> {
           child: Column(
 
               mainAxisAlignment: MainAxisAlignment.center,
-              children:[
-                Text(
-                  dice[currentIndex]
-                  ,style: TextStyle(fontSize: 24, fontStyle: FontStyle.italic,color: Colors.white),
-                ),
+              children:[Text(
+                    dice[currentIndex]['number'].toString(),
+                    style: const TextStyle(
+                      fontSize: 45,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                  ),),
+
+                Image.asset(dice[currentIndex]['image'].toString(),width: 80,height: 80,),
                 const SizedBox(height: 20),
 
                 ElevatedButton(style: ElevatedButton.styleFrom(
